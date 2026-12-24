@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sasidhar Mopuru — Data Platform Engineer Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f1c2e;
+      --charcoal: #1f2937;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --text: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Aptos", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 10pt;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #fff;
+      padding: 12mm 15mm 12mm;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--emerald);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .brand h1 {
+      font-size: 22pt;
+      font-weight: 700;
+      margin: 0;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+    .brand .role {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: var(--emerald-dark);
+      margin: 2px 0 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .contact {
+      text-align: right;
+      font-size: 8.5pt;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .contact a {
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+    }
+    .contact span { display: block; color: var(--muted); }
+    section { margin-bottom: 12px; }
+    h2 {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+      margin: 0 0 6px;
+    }
+    .summary p {
+      margin: 0;
+      color: var(--charcoal);
+      font-size: 9.5pt;
+      line-height: 1.5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-areas: "main sidebar";
+      gap: 15px;
+    }
+    .main { grid-area: main; }
+    .sidebar { grid-area: sidebar; }
+    .job { margin-bottom: 10px; }
+    .job-header h3 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+    .job-header .company {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--emerald-dark);
+      margin: 1px 0 2px;
+    }
+    .job-header .date {
+      font-size: 8pt;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    ul { margin: 3px 0 0; padding-left: 14px; }
+    li { margin-bottom: 3px; font-size: 9pt; text-align: justify; }
+    li::marker { color: var(--emerald); }
+    .skill-group { margin-bottom: 6px; }
+    .skill-group strong {
+      display: block;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1px;
+    }
+    .skill-group span {
+      font-size: 8.5pt;
+      color: var(--text);
+    }
+    .certifications ul { padding-left: 12px; }
+    .certifications li { margin-bottom: 3px; font-size: 8pt; }
+    .education ul { margin: 3px 0 0; padding-left: 12px; }
+    .education li { margin-bottom: 2px; font-size: 8pt; line-height: 1.4; }
+    .education strong { color: var(--navy); }
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--emerald);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .print-btn:hover { background: var(--emerald-dark); }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; box-shadow: none; margin: 0; padding: 10mm 14mm 10mm; }
+      .print-btn { display: none; }
+      a { text-decoration: none; color: var(--text); }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <h1>Sasidhar Mopuru</h1>
+        <p class="role">Data Platform Engineer</p>
+      </div>
+      <div class="contact">
+        <span>Bengaluru, India</span>
+        <a href="tel:+916302960712">+91 63029 60712</a>
+        <a href="mailto:sasidharmopuru@gmail.com">sasidharmopuru@gmail.com</a>
+        <a href="https://www.linkedin.com/in/sasidhar-mopuru">linkedin.com/in/sasidhar-mopuru</a>
+        <a href="https://github.com/Sasireddy001">github.com/Sasireddy001</a>
+      </div>
+    </header>
+
+    <section class="summary">
+      <h2>Professional Summary</h2>
+      <p>Data Platform Engineer specializing in building scalable streaming data platforms, lakehouse architectures, and cloud-native infrastructure. Expert in Apache Kafka, PySpark Structured Streaming, Delta Lake, Azure Databricks, and Terraform. Delivered 90+ production pipelines with 99.5%+ reliability, 40% faster deployments, and 30% latency reduction. Microsoft Fabric and Databricks certified.</p>
+    </section>
+
+    <div class="grid">
+      <div class="main">
+        <section class="experience">
+          <h2>Professional Experience</h2>
+          <div class="job">
+            <div class="job-header">
+              <h3>Data Engineer (Data Platforms)</h3>
+              <div class="company">Accenture · Bengaluru, India</div>
+              <div class="date">Feb 2024 – Present</div>
+            </div>
+            <ul>
+              <li>Architected and deployed 90+ enterprise PySpark ETL pipelines across 4 supply-chain domains into a unified Delta Lakehouse.</li>
+              <li>Built fault-tolerant PySpark Structured Streaming jobs with automated schema enforcement and dynamic retries, achieving 99.5%+ platform reliability.</li>
+              <li>Reduced pipeline deployment times by 40% through modular, configuration-driven Python utilities and JSON-based definitions integrated with GitLab CI/CD.</li>
+              <li>Improved processing latency by 30% across Kafka-to-Delta streaming pipelines through custom memory tuning, caching strategies, and partition optimization.</li>
+              <li>Led 12 change requests across 14 data products and completed 40+ data product validations in a single day.</li>
+              <li>Managed full data product lifecycle: PySpark scripts, JSON configs, unit tests, Delta Lake tables, Control-M scheduling, and Acceldata monitoring across DEV, SIT, and PROD.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="projects">
+          <h2>Platform Projects</h2>
+          <div class="job">
+            <div class="job-header">
+              <h3>Cloud-Native Streaming Data Platform</h3>
+              <div class="date">Terraform · Azure · Databricks · Event Hubs</div>
+            </div>
+            <ul>
+              <li>Designed Terraform-managed streaming platform ingesting events from Azure Event Hubs, processing with PySpark Structured Streaming, and writing to Delta Lake.</li>
+              <li>Implemented exactly-once streaming with Delta Lake checkpointing and multi-environment Terraform modules.</li>
+              <li>Built GitHub Actions CI/CD for automated deployment across dev and prod environments.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <div class="job-header">
+              <h3>Kafka → PySpark → Delta Pipeline</h3>
+              <div class="date">Production · 31k-45k rows/sec</div>
+            </div>
+            <ul>
+              <li>Built production-grade streaming pipeline with JSON schema enforcement, bounded watermark deduplication, and idempotent Delta Lake writes.</li>
+              <li>Achieved 31k-45k rows/sec throughput on a 4-core laptop with 95%+ pytest coverage.</li>
+              <li>Terraform-ready cloud deployment with local and Databricks environments.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="skills">
+          <h2>Platform Skills</h2>
+          <div class="skill-group"><strong>Streaming & Messaging</strong><span>Apache Kafka, Azure Event Hubs, Structured Streaming, Exactly-once Semantics</span></div>
+          <div class="skill-group"><strong>Lakehouse Architecture</strong><span>Delta Lake, Medallion Architecture, Schema Enforcement, Unity Catalog, Checkpointing</span></div>
+          <div class="skill-group"><strong>Cloud & Infrastructure</strong><span>Azure, Azure ADLS Gen2, Terraform, Docker, Kubernetes</span></div>
+          <div class="skill-group"><strong>Data Processing</strong><span>PySpark, Apache Spark, Databricks, Microsoft Fabric, SingleStore</span></div>
+          <div class="skill-group"><strong>DevOps & CI/CD</strong><span>GitLab CI/CD, GitHub Actions, Control-M, IOMate, Acceldata</span></div>
+          <div class="skill-group"><strong>Monitoring & Observability</strong><span>Data Quality, Schema Validation, Pipeline Monitoring, Alerting</span></div>
+        </section>
+
+        <section class="certifications">
+          <h2>Certifications</h2>
+          <ul>
+            <li><strong>Microsoft Certified: Fabric Data Engineer Associate</strong> (DP-700, Dec 2025, Expired Nov 2026)</li>
+            <li><strong>Databricks Certified Data Engineer Associate</strong> (Dec 2024, Expired Dec 2026)</li>
+            <li><strong>Databricks PySpark Streaming Training</strong> (Accenture, Dec 2023 - Feb 2024)</li>
+            <li><strong>Google Data Analytics Professional Certificate</strong> (Mar 2023)</li>
+          </ul>
+        </section>
+
+        <section class="education">
+          <h2>Education</h2>
+          <ul>
+            <li><strong>B.Tech in Computer Science and Technology</strong> · Madanapalle Institute of Technology & Science (2019–2023)<br>CGPA 7.97/10 · First Class Distinction</li>
+          </ul>
+        </section>
+
+        <section class="achievements">
+          <h2>Platform Achievements</h2>
+          <ul>
+            <li>99.5%+ platform reliability achieved</li>
+            <li>90+ production pipelines delivered</li>
+            <li>40% faster deployment times</li>
+            <li>30% latency reduction</li>
+            <li>31k-45k rows/sec streaming throughput</li>
+            <li>Multi-environment Terraform modules</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
