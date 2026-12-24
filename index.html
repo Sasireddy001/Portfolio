@@ -230,9 +230,11 @@
 
     .hero h1 { margin: 10px 0 18px; background: linear-gradient(135deg, #fff 0%, #9CA3AF 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 
-    .hero .title { font-size: 18px; color: var(--secondary); font-weight: 600; margin-bottom: 10px; }
+    .hero .title { font-size: 16px; color: var(--secondary); font-weight: 600; margin-bottom: 10px; }
 
-    .hero .subtitle { color: var(--text-secondary); font-size: 19px; max-width: 540px; margin-bottom: 28px; line-height: 1.6; }
+    .hero .subtitle { color: var(--text-secondary); font-size: 17px; max-width: 540px; margin-bottom: 24px; line-height: 1.5; }
+
+    .hero .description { color: var(--text-secondary); font-size: 15px; max-width: 520px; line-height: 1.6; margin-bottom: 24px; }
 
     .hero .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
     .hero .tag {
@@ -491,6 +493,9 @@
       .hero-right { order: 1; }
       .hero .tags, .hero-cta { justify-content: center; }
       .hero .subtitle { margin: 0 auto 28px; }
+      .hero h1 { font-size: 36px; }
+      .hero .subtitle { font-size: 16px; }
+      .hero .description { font-size: 14px; }
       .about-grid, .kpi-grid { grid-template-columns: 1fr; }
       .projects-grid, .skills-grid, .cert-grid, .blog-grid { grid-template-columns: 1fr; }
       .exp-card { grid-template-columns: 1fr; }
@@ -502,7 +507,10 @@
     @media (max-width: 640px) {
       .container { padding: 0 18px; }
       h1 { font-size: 42px; }
+      .hero h1 { font-size: 32px; }
       h2 { font-size: 30px; }
+      .hero .subtitle { font-size: 16px; }
+      .hero .description { font-size: 14px; }
       .profile-card { width: 280px; height: 280px; }
       .project-visual { height: 180px; }
       .kpi { padding: 20px; }
@@ -834,6 +842,8 @@
       background: none;
       -webkit-text-fill-color: initial;
       color: var(--text-primary);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
     }
 
     .hero .title { font-size: 18px; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
@@ -1184,6 +1194,9 @@
       .hero-right { order: 1; }
       .hero .tags, .hero-cta { justify-content: center; }
       .hero .subtitle { margin: 0 auto 28px; }
+      .hero h1 { font-size: 36px; }
+      .hero .subtitle { font-size: 16px; }
+      .hero .description { font-size: 14px; }
       .about-grid, .kpi-grid { grid-template-columns: 1fr; }
       .projects-grid, .skills-grid, .cert-grid, .blog-grid, .services-grid { grid-template-columns: 1fr; }
       .exp-card { grid-template-columns: 1fr; }
