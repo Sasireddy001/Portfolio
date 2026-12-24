@@ -51,21 +51,30 @@
       overflow: hidden;
     }
     
-    .dot {
+    .dots-grid {
       position: absolute;
-      width: 6px;
-      height: 6px;
-      background: #10B981;
-      border-radius: 50%;
-      opacity: 0.3;
-      animation: float 20s infinite ease-in-out;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 40px;
+      width: 80%;
+      max-width: 1200px;
     }
     
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      25% { transform: translate(100px, -100px) scale(1.2); }
-      50% { transform: translate(-50px, 100px) scale(0.8); }
-      75% { transform: translate(50px, 50px) scale(1.1); }
+    .dot {
+      width: 4px;
+      height: 4px;
+      background: #10B981;
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: pulse 3s infinite ease-in-out;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.5); }
     }
     
     /* Navigation */
@@ -213,22 +222,41 @@
       overflow: hidden;
     }
     
-    .hero-visual .pipeline-text {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 20px;
+    .hero-visual .avatar-circle {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);
+      animation: float 6s ease-in-out infinite;
     }
     
-    .hero-visual .pipeline-arrow {
-      font-size: 32px;
-      color: #10B981;
-      margin: 20px 0;
-      animation: bounce 2s infinite;
-    }
-    
-    @keyframes bounce {
+    @keyframes float {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
+    }
+    
+    .hero-visual .avatar-initials {
+      font-size: 80px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    
+    .hero-visual .avatar-name {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
     }
     
     /* Metrics */
@@ -755,11 +783,10 @@
         </div>
         <div class="hero-right">
           <div class="hero-visual">
-            <div class="pipeline-text">Raw Events</div>
-            <div class="pipeline-arrow">↓</div>
-            <div class="pipeline-text">Streaming Pipeline</div>
-            <div class="pipeline-arrow">↓</div>
-            <div class="pipeline-text">Trusted Data</div>
+            <div class="avatar-circle">
+              <div class="avatar-initials">SM</div>
+              <div class="avatar-name">Sasidhar Mopuru</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1083,18 +1110,20 @@
   </div>
 
   <script>
-    // Animated dots
+    // Animated dots in grid pattern
     function createDots() {
       const container = document.getElementById('dots');
-      for (let i = 0; i < 50; i++) {
+      const grid = document.createElement('div');
+      grid.className = 'dots-grid';
+      
+      for (let i = 0; i < 200; i++) {
         const dot = document.createElement('div');
         dot.className = 'dot';
-        dot.style.left = Math.random() * 100 + '%';
-        dot.style.top = Math.random() * 100 + '%';
-        dot.style.animationDelay = Math.random() * 20 + 's';
-        dot.style.animationDuration = (15 + Math.random() * 10) + 's';
-        container.appendChild(dot);
+        dot.style.animationDelay = (Math.random() * 3) + 's';
+        grid.appendChild(dot);
       }
+      
+      container.appendChild(grid);
     }
     
     // Animated "Hello" in different languages
