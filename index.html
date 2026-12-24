@@ -35,47 +35,9 @@
       max-width: 1000px;
       margin: 0 auto;
       padding: 0 24px;
-      position: relative;
-      z-index: 1;
     }
     
-    /* Animated Background Dots */
-    .dots-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    
-    .dots-grid {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      display: grid;
-      grid-template-columns: repeat(20, 1fr);
-      gap: 40px;
-      width: 80%;
-      max-width: 1200px;
-    }
-    
-    .dot {
-      width: 4px;
-      height: 4px;
-      background: #10B981;
-      border-radius: 50%;
-      opacity: 0.2;
-      animation: pulse 3s infinite ease-in-out;
-    }
-    
-    @keyframes pulse {
-      0%, 100% { opacity: 0.2; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(1.5); }
-    }
+
     
     /* Navigation */
     nav {
@@ -84,8 +46,6 @@
       align-items: center;
       padding: 24px 0;
       border-bottom: 1px solid #e5e5e5;
-      position: relative;
-      z-index: 2;
     }
     
     .nav-links {
@@ -142,6 +102,10 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+    
+    .hello-text #hello-text {
+      transition: opacity 0.5s ease-in-out;
     }
     
     .hello-text .lang-indicator {
@@ -267,8 +231,6 @@
       padding: 60px 0;
       border-top: 1px solid #e5e5e5;
       border-bottom: 1px solid #e5e5e5;
-      position: relative;
-      z-index: 1;
     }
     
     .metric-item {
@@ -299,6 +261,7 @@
       padding: 40px 0;
       overflow: hidden;
       white-space: nowrap;
+      margin-bottom: 0;
     }
     
     .skills-scroll {
@@ -326,8 +289,6 @@
     /* Sections */
     section {
       padding: 80px 0;
-      position: relative;
-      z-index: 1;
     }
     
     .section-header {
@@ -698,8 +659,6 @@
       text-align: center;
       color: #999;
       font-size: 14px;
-      position: relative;
-      z-index: 1;
     }
     
     /* Mobile */
@@ -751,8 +710,6 @@
   </style>
 </head>
 <body>
-  <div class="dots-container" id="dots"></div>
-  
   <div class="container">
     <nav>
       <div style="font-weight: 700; font-size: 18px;">Sasidhar<span style="color: #10B981;">.</span></div>
@@ -1128,22 +1085,6 @@
   </div>
 
   <script>
-    // Animated dots in grid pattern
-    function createDots() {
-      const container = document.getElementById('dots');
-      const grid = document.createElement('div');
-      grid.className = 'dots-grid';
-      
-      for (let i = 0; i < 200; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'dot';
-        dot.style.animationDelay = (Math.random() * 3) + 's';
-        grid.appendChild(dot);
-      }
-      
-      container.appendChild(grid);
-    }
-    
     // Animated "Hello" in different languages
     const hellos = [
       { text: 'Hello', lang: 'EN' },
@@ -1167,7 +1108,6 @@
     }
     
     // Initialize
-    createDots();
     setInterval(cycleHello, 3000);
   </script>
 </body>
