@@ -21,6 +21,7 @@
       color: #1a1a1a;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     
     ::selection { background: #10B981; color: #fff; }
@@ -34,6 +35,37 @@
       max-width: 1000px;
       margin: 0 auto;
       padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Animated Background Dots */
+    .dots-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    
+    .dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #10B981;
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: float 20s infinite ease-in-out;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(100px, -100px) scale(1.2); }
+      50% { transform: translate(-50px, 100px) scale(0.8); }
+      75% { transform: translate(50px, 50px) scale(1.1); }
     }
     
     /* Navigation */
@@ -43,6 +75,8 @@
       align-items: center;
       padding: 24px 0;
       border-bottom: 1px solid #e5e5e5;
+      position: relative;
+      z-index: 2;
     }
     
     .nav-links {
@@ -74,6 +108,7 @@
     /* Hero */
     .hero {
       padding: 120px 0 80px;
+      position: relative;
     }
     
     .hero-grid {
@@ -88,6 +123,25 @@
       font-weight: 500;
       color: #666;
       margin-bottom: 8px;
+    }
+    
+    .hello-text {
+      font-size: 16px;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .hello-text .lang-indicator {
+      font-size: 12px;
+      padding: 4px 8px;
+      background: #f0fdf4;
+      color: #059669;
+      border-radius: 4px;
+      font-weight: 600;
     }
     
     .hero-left h2 {
@@ -155,6 +209,8 @@
       border-radius: 20px;
       padding: 40px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
     
     .hero-visual .pipeline-text {
@@ -167,6 +223,12 @@
       font-size: 32px;
       color: #10B981;
       margin: 20px 0;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
     
     /* Metrics */
@@ -177,6 +239,8 @@
       padding: 60px 0;
       border-top: 1px solid #e5e5e5;
       border-bottom: 1px solid #e5e5e5;
+      position: relative;
+      z-index: 1;
     }
     
     .metric-item {
@@ -189,6 +253,12 @@
       color: #10B981;
       line-height: 1;
       margin-bottom: 8px;
+      animation: countUp 2s ease-out;
+    }
+    
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     
     .metric-item .label {
@@ -196,9 +266,40 @@
       color: #666;
     }
     
+    /* Animated Skills Line */
+    .skills-line {
+      padding: 40px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    
+    .skills-scroll {
+      display: flex;
+      gap: 24px;
+      animation: scroll 30s linear infinite;
+    }
+    
+    .skill-tag {
+      padding: 12px 24px;
+      background: #f0fdf4;
+      color: #059669;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid #10B981;
+      flex-shrink: 0;
+    }
+    
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    
     /* Sections */
     section {
       padding: 80px 0;
+      position: relative;
+      z-index: 1;
     }
     
     .section-header {
@@ -311,11 +412,12 @@
       border: 1px solid #e5e5e5;
       border-radius: 12px;
       padding: 32px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.2s;
     }
     
     .project-card:hover {
       border-color: #10B981;
+      transform: translateY(-4px);
     }
     
     .project-card h3 {
@@ -397,6 +499,11 @@
       padding: 24px;
       background: #f9fafb;
       border-radius: 12px;
+      transition: transform 0.2s;
+    }
+    
+    .beyond-item:hover {
+      transform: translateY(-4px);
     }
     
     .beyond-item h3 {
@@ -445,6 +552,11 @@
       padding: 16px;
       background: #f9fafb;
       border-radius: 8px;
+      transition: border-color 0.2s;
+    }
+    
+    .cert-item:hover {
+      border-color: #10B981;
     }
     
     .cert-item h4 {
@@ -471,11 +583,12 @@
       border-radius: 12px;
       padding: 32px;
       text-align: center;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.2s;
     }
     
     .resume-card:hover {
       border-color: #10B981;
+      transform: translateY(-4px);
     }
     
     .resume-card .icon {
@@ -557,6 +670,8 @@
       text-align: center;
       color: #999;
       font-size: 14px;
+      position: relative;
+      z-index: 1;
     }
     
     /* Mobile */
@@ -600,10 +715,16 @@
       .nav-links {
         display: none;
       }
+      
+      .skills-scroll {
+        animation: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="dots-container" id="dots"></div>
+  
   <div class="container">
     <nav>
       <div style="font-weight: 700; font-size: 18px;">Sasidhar<span style="color: #10B981;">.</span></div>
@@ -621,7 +742,10 @@
     <section class="hero">
       <div class="hero-grid">
         <div class="hero-left">
-          <h1>Hello I'm</h1>
+          <div class="hello-text">
+            <span class="lang-indicator" id="lang-indicator">EN</span>
+            <span id="hello-text">Hello</span>
+          </div>
           <h2>Sasidhar <span>Mopuru</span></h2>
           <p>I build streaming pipelines that turn raw events into trusted data. From Kafka to Delta Lake, I engineer production-grade data platforms that teams can rely on.</p>
           <div class="hero-cta">
@@ -640,6 +764,39 @@
         </div>
       </div>
     </section>
+
+    <div class="skills-line">
+      <div class="skills-scroll">
+        <span class="skill-tag">PySpark</span>
+        <span class="skill-tag">Apache Kafka</span>
+        <span class="skill-tag">Delta Lake</span>
+        <span class="skill-tag">Databricks</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Azure</span>
+        <span class="skill-tag">Terraform</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">LLMs</span>
+        <span class="skill-tag">ChromaDB</span>
+        <span class="skill-tag">OpenAI</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">PySpark</span>
+        <span class="skill-tag">Apache Kafka</span>
+        <span class="skill-tag">Delta Lake</span>
+        <span class="skill-tag">Databricks</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Azure</span>
+        <span class="skill-tag">Terraform</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">LLMs</span>
+        <span class="skill-tag">ChromaDB</span>
+        <span class="skill-tag">OpenAI</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Docker</span>
+      </div>
+    </div>
 
     <div class="metrics">
       <div class="metric-item">
@@ -676,6 +833,8 @@
           <p>Bengaluru, India</p>
           <h3>Education</h3>
           <p>B.Tech in Computer Science and Technology<br>Madanapalle Institute of Technology & Science<br>CGPA 7.97/10 · First Class Distinction</p>
+          <h3>Languages</h3>
+          <p>English · తెలుగు · हिन्दी</p>
           <h3>Email</h3>
           <p>sasidharmopuru@gmail.com</p>
         </div>
@@ -709,6 +868,16 @@
       </div>
       <div class="projects-grid">
         <div class="project-card">
+          <h3>SasiHub</h3>
+          <div class="tech">
+            <span>Next.js</span>
+            <span>TMDB API</span>
+            <span>TypeScript</span>
+          </div>
+          <p>Personal entertainment archive with movies, anime, series, games, music, and collections. Features search, favorites, and admin panel. Built with Next.js and TMDB API.</p>
+          <a href="https://bingewatch-seven.vercel.app/" target="_blank">View Live →</a>
+        </div>
+        <div class="project-card">
           <h3>Kafka → PySpark → Delta Pipeline</h3>
           <div class="tech">
             <span>Apache Kafka</span>
@@ -737,16 +906,6 @@
           </div>
           <p>Retrieval-augmented generation application for PDF, DOCX, and TXT documents with dense vector retrieval, reranking, and LLM answer generation. Features response caching and modular LLM backends.</p>
           <a href="https://github.com/Sasireddy001/rag-document-qa" target="_blank">View on GitHub →</a>
-        </div>
-        <div class="project-card">
-          <h3>Open Source Contributions</h3>
-          <div class="tech">
-            <span>Dagster</span>
-            <span>urllib3</span>
-            <span>axios</span>
-          </div>
-          <p>14+ merged pull requests to major open-source projects including Dagster, urllib3, axios, fastify, and others. Contributions include bug fixes, documentation improvements, and feature additions.</p>
-          <a href="https://github.com/Sasireddy001" target="_blank">View GitHub →</a>
         </div>
       </div>
     </section>
@@ -922,5 +1081,47 @@
       <p>© 2026 Sasidhar Mopuru. All rights reserved. · Bengaluru, India</p>
     </footer>
   </div>
+
+  <script>
+    // Animated dots
+    function createDots() {
+      const container = document.getElementById('dots');
+      for (let i = 0; i < 50; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.top = Math.random() * 100 + '%';
+        dot.style.animationDelay = Math.random() * 20 + 's';
+        dot.style.animationDuration = (15 + Math.random() * 10) + 's';
+        container.appendChild(dot);
+      }
+    }
+    
+    // Animated "Hello" in different languages
+    const hellos = [
+      { text: 'Hello', lang: 'EN' },
+      { text: 'నమమస్కారం', lang: 'TE' },
+      { text: 'नमस्ते', lang: 'HI' }
+    ];
+    let helloIndex = 0;
+    
+    function cycleHello() {
+      const helloText = document.getElementById('hello-text');
+      const langIndicator = document.getElementById('lang-indicator');
+      
+      helloText.style.opacity = '0';
+      
+      setTimeout(() => {
+        helloIndex = (helloIndex + 1) % hellos.length;
+        helloText.textContent = hellos[helloIndex].text;
+        langIndicator.textContent = hellos[helloIndex].lang;
+        helloText.style.opacity = '1';
+      }, 500);
+    }
+    
+    // Initialize
+    createDots();
+    setInterval(cycleHello, 3000);
+  </script>
 </body>
 </html>

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sasidhar Mopuru — Data & AI Platform Engineer. I build streaming pipelines that turn raw events into trusted data.">
+  <meta name="keywords" content="Data Engineer, AI Platform Engineer, PySpark, Kafka, Delta Lake, Databricks, Python, Streaming Data, ETL, RAG, LLM">
+  <meta name="theme-color" content="#10B981">
+  <title>Sasidhar Mopuru | Data & AI Platform Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    ::selection { background: #10B981; color: #fff; }
+    
+    a { color: inherit; text-decoration: none; }
+    
+    img { max-width: 100%; display: block; }
+    
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    
+    .nav-links a {
+      color: #666;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    
+    .nav-links a:hover { color: #10B981; }
+    
+    .nav-links .btn {
+      background: #10B981;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .nav-links .btn:hover { background: #059669; }
+    
+    /* Hero */
+    .hero {
+      padding: 120px 0 80px;
+    }
+    
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    
+    .hero-left h1 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    
+    .hero-left h2 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: #1a1a1a;
+    }
+    
+    .hero-left h2 span {
+      color: #10B981;
+    }
+    
+    .hero-left p {
+      font-size: 18px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+    }
+    
+    .btn-primary {
+      background: #10B981;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .btn-primary:hover { background: #059669; }
+    
+    .btn-outline {
+      background: transparent;
+      color: #1a1a1a;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 2px solid #e5e5e5;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    
+    .btn-outline:hover { border-color: #10B981; }
+    
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .hero-visual {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+    
+    .hero-visual .pipeline-text {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    
+    .hero-visual .pipeline-arrow {
+      font-size: 32px;
+      color: #10B981;
+      margin: 20px 0;
+    }
+    
+    /* Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 60px 0;
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    
+    .metric-item {
+      text-align: center;
+    }
+    
+    .metric-item .number {
+      font-size: 48px;
+      font-weight: 800;
+      color: #10B981;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    
+    .metric-item .label {
+      font-size: 14px;
+      color: #666;
+    }
+    
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+    
+    .section-header {
+      margin-bottom: 48px;
+    }
+    
+    .section-header h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1a1a1a;
+    }
+    
+    .section-header p {
+      font-size: 16px;
+      color: #666;
+      max-width: 600px;
+    }
+    
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 48px;
+    }
+    
+    .about-text p {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    
+    .about-sidebar {
+      background: #f9fafb;
+      padding: 32px;
+      border-radius: 12px;
+    }
+    
+    .about-sidebar h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .about-sidebar p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+    
+    /* Experience */
+    .job {
+      margin-bottom: 40px;
+    }
+    
+    .job h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #1a1a1a;
+    }
+    
+    .job .company {
+      font-size: 16px;
+      color: #10B981;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .job .date {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 16px;
+    }
+    
+    .job ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .job li {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+    
+    .job li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #10B981;
+      font-weight: 700;
+    }
+    
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    
+    .project-card {
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 32px;
+      transition: border-color 0.2s;
+    }
+    
+    .project-card:hover {
+      border-color: #10B981;
+    }
+    
+    .project-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1a1a1a;
+    }
+    
+    .project-card .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .project-card .tech span {
+      font-size: 12px;
+      padding: 6px 12px;
+      background: #f0fdf4;
+      color: #059669;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    
+    .project-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    
+    .project-card a {
+      font-size: 14px;
+      color: #10B981;
+      font-weight: 600;
+    }
+    
+    /* Journey */
+    .journey-timeline {
+      display: grid;
+      gap: 24px;
+    }
+    
+    .journey-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    
+    .journey-item .year {
+      font-size: 24px;
+      font-weight: 800;
+      color: #10B981;
+    }
+    
+    .journey-item h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+    
+    .journey-item p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+    
+    /* Beyond */
+    .beyond-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    
+    .beyond-item {
+      padding: 24px;
+      background: #f9fafb;
+      border-radius: 12px;
+    }
+    
+    .beyond-item h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1a1a1a;
+    }
+    
+    .beyond-item p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+    
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    
+    .skill-category h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1a1a1a;
+    }
+    
+    .skill-category p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.8;
+    }
+    
+    /* Certifications */
+    .cert-list {
+      display: grid;
+      gap: 16px;
+    }
+    
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: #f9fafb;
+      border-radius: 8px;
+    }
+    
+    .cert-item h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+    }
+    
+    .cert-item .meta {
+      font-size: 13px;
+      color: #999;
+    }
+    
+    /* Resumes */
+    .resumes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    
+    .resume-card {
+      border: 2px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    
+    .resume-card:hover {
+      border-color: #10B981;
+    }
+    
+    .resume-card .icon {
+      width: 48px;
+      height: 48px;
+      background: #10B981;
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 auto 16px;
+    }
+    
+    .resume-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+    
+    .resume-card p {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+    
+    .resume-card a {
+      font-size: 14px;
+      color: #10B981;
+      font-weight: 600;
+    }
+    
+    /* Contact */
+    .contact-card {
+      text-align: center;
+      padding: 60px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border-radius: 20px;
+    }
+    
+    .contact-card h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1a1a1a;
+    }
+    
+    .contact-card p {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+    
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+    
+    .contact-links a {
+      padding: 12px 24px;
+      background: #fff;
+      border: 2px solid #e5e5e5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+    
+    .contact-links a:hover { border-color: #10B981; }
+    
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid #e5e5e5;
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+    }
+    
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .hero-left { order: 2; }
+      .hero-right { order: 1; }
+      
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .beyond-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .resumes-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .journey-item {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div style="font-weight: 700; font-size: 18px;">Sasidhar<span style="color: #10B981;">.</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#beyond">Beyond</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resumes" class="btn">Resume</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1>Hello I'm</h1>
+          <h2>Sasidhar <span>Mopuru</span></h2>
+          <p>I build streaming pipelines that turn raw events into trusted data. From Kafka to Delta Lake, I engineer production-grade data platforms that teams can rely on.</p>
+          <div class="hero-cta">
+            <a href="#resumes" class="btn-primary">Download Resume</a>
+            <a href="#projects" class="btn-outline">See My Work</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-visual">
+            <div class="pipeline-text">Raw Events</div>
+            <div class="pipeline-arrow">↓</div>
+            <div class="pipeline-text">Streaming Pipeline</div>
+            <div class="pipeline-arrow">↓</div>
+            <div class="pipeline-text">Trusted Data</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="metrics">
+      <div class="metric-item">
+        <div class="number">90+</div>
+        <div class="label">Production Pipelines</div>
+      </div>
+      <div class="metric-item">
+        <div class="number">50+</div>
+        <div class="label">Data Products</div>
+      </div>
+      <div class="metric-item">
+        <div class="number">95%+</div>
+        <div class="label">Test Coverage</div>
+      </div>
+      <div class="metric-item">
+        <div class="number">14+</div>
+        <div class="label">Open Source PRs</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="section-header">
+        <h2>About</h2>
+        <p>Data & AI Platform Engineer at Accenture, specializing in streaming data platforms and lakehouse architectures.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a Data & AI Platform Engineer at Accenture, where I build production-grade streaming data platforms and lakehouse architectures. I specialize in PySpark, Apache Kafka, Delta Lake, and Databricks, turning high-velocity event streams into AI-ready enterprise datasets.</p>
+          <p>My engineering focus is on streaming & batch ingestion, lakehouse architecture with medallion patterns, and comprehensive data quality with 95%+ test coverage. I believe in configuration-driven pipelines, exactly-once semantics, and fault-tolerant systems.</p>
+          <p>Beyond data engineering, I'm actively exploring RAG architectures, LLM integration, and vector-store architectures for AI-ready data systems. I'm also an active open-source contributor with 14+ merged PRs to projects like Dagster, urllib3, axios, and fastify.</p>
+        </div>
+        <div class="about-sidebar">
+          <h3>Location</h3>
+          <p>Bengaluru, India</p>
+          <h3>Education</h3>
+          <p>B.Tech in Computer Science and Technology<br>Madanapalle Institute of Technology & Science<br>CGPA 7.97/10 · First Class Distinction</p>
+          <h3>Email</h3>
+          <p>sasidharmopuru@gmail.com</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-header">
+        <h2>Experience</h2>
+        <p>Professional journey building data platforms at scale.</p>
+      </div>
+      <div class="job">
+        <h3>Data Engineer</h3>
+        <div class="company">Accenture · Bengaluru, India</div>
+        <div class="date">Feb 2024 – Present</div>
+        <ul>
+          <li>Built 90+ production PySpark ETL jobs across 4 supply-chain data domains, delivering 50+ data products</li>
+          <li>Developed configuration-driven pipeline definitions and reusable Python utilities, reducing deployment time by 40%</li>
+          <li>Maintained 95%+ test coverage across 60+ pytest suites with mocked components and integration patterns</li>
+          <li>Implemented real-time data ingestion using Kafka and exactly-once semantics with Delta Lake checkpointing</li>
+          <li>Achieved 99.5%+ platform reliability through fault-tolerant PySpark Structured Streaming jobs with automated schema enforcement</li>
+          <li>Improved processing latency by 30% across Kafka-to-Delta streaming pipelines through custom memory tuning and caching strategies</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <p>Products I've shipped and open-source contributions.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Kafka → PySpark → Delta Pipeline</h3>
+          <div class="tech">
+            <span>Apache Kafka</span>
+            <span>PySpark</span>
+            <span>Delta Lake</span>
+          </div>
+          <p>Production-grade streaming pipeline with JSON schema enforcement, bounded watermark deduplication, and idempotent Delta Lake writes. Achieves 31k–45k rows/sec on a 4-core laptop with 95%+ pytest coverage.</p>
+          <a href="https://github.com/Sasireddy001/Kafka-pyspark-delta-pipeline" target="_blank">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <h3>Cloud Data Platform</h3>
+          <div class="tech">
+            <span>Azure</span>
+            <span>Terraform</span>
+            <span>Databricks</span>
+          </div>
+          <p>Terraform-managed streaming data platform that ingests events from Azure Event Hubs, processes them with PySpark Structured Streaming, and writes to Delta Lake with exactly-once semantics and multi-environment CI/CD.</p>
+          <a href="https://github.com/Sasireddy001/Cloud-data-platform" target="_blank">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <h3>RAG Document QA Chatbot</h3>
+          <div class="tech">
+            <span>FastAPI</span>
+            <span>ChromaDB</span>
+            <span>OpenAI</span>
+          </div>
+          <p>Retrieval-augmented generation application for PDF, DOCX, and TXT documents with dense vector retrieval, reranking, and LLM answer generation. Features response caching and modular LLM backends.</p>
+          <a href="https://github.com/Sasireddy001/rag-document-qa" target="_blank">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <h3>Open Source Contributions</h3>
+          <div class="tech">
+            <span>Dagster</span>
+            <span>urllib3</span>
+            <span>axios</span>
+          </div>
+          <p>14+ merged pull requests to major open-source projects including Dagster, urllib3, axios, fastify, and others. Contributions include bug fixes, documentation improvements, and feature additions.</p>
+          <a href="https://github.com/Sasireddy001" target="_blank">View GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="section-header">
+        <h2>Journey</h2>
+        <p>Key milestones in my data engineering career.</p>
+      </div>
+      <div class="journey-timeline">
+        <div class="journey-item">
+          <div class="year">2023</div>
+          <div>
+            <h3>Foundation Built</h3>
+            <p>Completed Google Data Analytics Professional Certificate and graduated with B.Tech in Computer Science. Started my first data engineering role at Accenture.</p>
+          </div>
+        </div>
+        <div class="journey-item">
+          <div class="year">2024</div>
+          <div>
+            <h3>Production Scale</h3>
+            <p>Earned Databricks Certified Data Engineer Associate. Delivered 90+ production pipelines and 50+ data products. Started open source contributions with first merged PRs.</p>
+          </div>
+        </div>
+        <div class="journey-item">
+          <div class="year">2025</div>
+          <div>
+            <h3>Platform Engineering</h3>
+            <p>Earned Microsoft Fabric Data Engineer Associate. Built cloud-native streaming platforms with Terraform. Reached 14+ open source PRs merged to major projects.</p>
+          </div>
+        </div>
+        <div class="journey-item">
+          <div class="year">2026</div>
+          <div>
+            <h3>AI & LLM Integration</h3>
+            <p>Earned Claude Certified Developer - Professional. Built RAG architectures and LLM-powered applications. Exploring AI-ready data platforms and vector-store architectures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beyond">
+      <div class="section-header">
+        <h2>Beyond Engineering</h2>
+        <p>The interests and habits that shape how I think and build.</p>
+      </div>
+      <div class="beyond-grid">
+        <div class="beyond-item">
+          <h3>Continuous Learner</h3>
+          <p>I spend time learning new tools—not just the syntax, but the philosophy behind them. I actively study open-source projects like urllib3, Axios, and Dagster to understand how production-grade software is built.</p>
+        </div>
+        <div class="beyond-item">
+          <h3>Quality-First Mindset</h3>
+          <p>I don't ship without tests. My projects maintain 95%+ test coverage because I believe quality code is maintainable code. I'd rather spend time on tests than debugging production issues.</p>
+        </div>
+        <div class="beyond-item">
+          <h3>Open Source Contributor</h3>
+          <p>I believe in giving back to the community. I've contributed 14+ PRs to major projects. It keeps me humble and connected to the broader ecosystem of engineers building amazing tools.</p>
+        </div>
+        <div class="beyond-item">
+          <h3>Collaborative Builder</h3>
+          <p>I work well in teams. At Accenture, I've collaborated with 7-member data engineering teams, led change requests, and coordinated validations across multiple data domains. Communication is as important as code.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-header">
+        <h2>Skills</h2>
+        <p>Technologies and tools I work with regularly.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Data Engineering</h3>
+          <p>PySpark, Apache Spark, Delta Lake, ETL/ELT, Data Modeling, Data Quality, Schema Validation, SQL</p>
+        </div>
+        <div class="skill-category">
+          <h3>Streaming & Messaging</h3>
+          <p>Apache Kafka, Azure Event Hubs, Structured Streaming, Exactly-once Semantics, Checkpointing</p>
+        </div>
+        <div class="skill-category">
+          <h3>Cloud & Lakehouse</h3>
+          <p>Databricks, Microsoft Fabric, Azure ADLS, SingleStore, Lakehouse Architecture, Medallion Patterns</p>
+        </div>
+        <div class="skill-category">
+          <h3>AI & LLM</h3>
+          <p>RAG, ChromaDB, Vector Databases, OpenAI, Claude API, Prompt Engineering, FastAPI, Streamlit</p>
+        </div>
+        <div class="skill-category">
+          <h3>DevOps & CI/CD</h3>
+          <p>Docker, Terraform, GitLab CI/CD, GitHub Actions, Control-M, IOMate, Acceldata</p>
+        </div>
+        <div class="skill-category">
+          <h3>Testing & Quality</h3>
+          <p>pytest, Unit & Integration Testing, Mocking, 95%+ Coverage, Data Quality Frameworks</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="section-header">
+        <h2>Certifications</h2>
+        <p>Industry-recognized credentials backing my skills.</p>
+      </div>
+      <div class="cert-list">
+        <div class="cert-item">
+          <h4>Claude Certified Developer - Professional</h4>
+          <div class="meta">Anthropic · Dec 2026 · Expires Dec 2027</div>
+        </div>
+        <div class="cert-item">
+          <h4>Microsoft Certified: Fabric Data Engineer Associate (DP-700)</h4>
+          <div class="meta">Microsoft · Dec 2025 · Expired Nov 2026</div>
+        </div>
+        <div class="cert-item">
+          <h4>Databricks Certified Data Engineer Associate</h4>
+          <div class="meta">Databricks · Dec 2024 · Expired Dec 2026</div>
+        </div>
+        <div class="cert-item">
+          <h4>Databricks PySpark Streaming Training</h4>
+          <div class="meta">Accenture · Dec 2023 - Feb 2024</div>
+        </div>
+        <div class="cert-item">
+          <h4>Google Data Analytics Professional Certificate</h4>
+          <div class="meta">Coursera · Mar 2023</div>
+        </div>
+        <div class="cert-item">
+          <h4>NPTEL Management Information System (MIS)</h4>
+          <div class="meta">IIT Kharagpur · Oct 2023</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resumes">
+      <div class="section-header">
+        <h2>Resumes</h2>
+        <p>Pick the resume that fits the role. Each is one page and ATS-friendly.</p>
+      </div>
+      <div class="resumes-grid">
+        <div class="resume-card">
+          <div class="icon">DE</div>
+          <h3>Data Engineer</h3>
+          <p>Pipelines, ETL, PySpark, Kafka focus</p>
+          <a href="SASIDHAR_RESUME_DATA_ENGINEER.html" target="_blank">Download →</a>
+        </div>
+        <div class="resume-card">
+          <div class="icon">AI</div>
+          <h3>AI Platform Engineer</h3>
+          <p>RAG, LLMs, Vector DBs, AI pipelines</p>
+          <a href="SASIDHAR_RESUME_AI_PLATFORM_ENGINEER.html" target="_blank">Download →</a>
+        </div>
+        <div class="resume-card">
+          <div class="icon">DP</div>
+          <h3>Data Platform Engineer</h3>
+          <p>Infrastructure, Lakehouse, Streaming</p>
+          <a href="SASIDHAR_RESUME_DATA_PLATFORM_ENGINEER.html" target="_blank">Download →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-card">
+        <h2>Let's Connect</h2>
+        <p>Open to data engineering and AI platform roles. Reach out by email or on LinkedIn.</p>
+        <div class="contact-links">
+          <a href="mailto:sasidharmopuru@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/sasidhar-mopuru" target="_blank">LinkedIn</a>
+          <a href="https://github.com/Sasireddy001" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Sasidhar Mopuru. All rights reserved. · Bengaluru, India</p>
+    </footer>
+  </div>
+</body>
+</html>
