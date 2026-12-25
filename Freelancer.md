@@ -4,7 +4,7 @@
 *PySpark · Kafka · Delta Lake · Databricks · Microsoft Fabric · Python*
 
 Bengaluru, India | +91 63029 60712 | sasidharmopuru@gmail.com  
-[LinkedIn](https://www.linkedin.com/in/sasidhar-mopuru-417a03233) | [GitHub](https://github.com/Sasireddy001) | [Portfolio](https://sasireddy001.github.io/Portfolio/)
+[LinkedIn](https://www.linkedin.com/in/sasidhar-mopuru) | [GitHub](https://github.com/Sasireddy001) | [Portfolio](https://sasireddy001.github.io/Portfolio/)
 
 ---
 

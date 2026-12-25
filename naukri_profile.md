@@ -20,7 +20,7 @@ Data & AI Platform Engineer | Databricks Certified | PySpark · Kafka · Delta L
 
 - Email: sasidharmopuru@gmail.com
 - Phone: +91 63029 60712
-- LinkedIn: https://www.linkedin.com/in/sasidhar-mopuru-417a03233
+- LinkedIn: https://www.linkedin.com/in/sasidhar-mopuru
 - GitHub: https://github.com/Sasireddy001
 - Portfolio: https://sasireddy001.github.io/Portfolio/
 - Location: Bengaluru, India (Open to remote)

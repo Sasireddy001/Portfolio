@@ -288,7 +288,7 @@ Python Developer · Automation Engineer · Data Engineer · Backend Engineer · 
 
 - GitHub: [@Sasireddy001](https://github.com/Sasireddy001)
 
-- LinkedIn: [linkedin.com/in/sasidhar-mopuru-417a03233](https://www.linkedin.com/in/sasidhar-mopuru-417a03233)
+- LinkedIn: [linkedin.com/in/sasidhar-mopuru](https://www.linkedin.com/in/sasidhar-mopuru)
 
 - Location: India
 

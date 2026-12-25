@@ -68,7 +68,7 @@ Resume: https://sasireddy001.github.io/Portfolio/SASIDHAR_RESUME.html
 
 GitHub: https://github.com/Sasireddy001
 
-LinkedIn: https://www.linkedin.com/in/sasidhar-mopuru-417a03233
+LinkedIn: https://www.linkedin.com/in/sasidhar-mopuru
 
 Email: sasidharmopuru@gmail.com
 
