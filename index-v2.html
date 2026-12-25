@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sasidhar Mopuru — Data Engineer & Management and Governance Analyst at Accenture. Building real-time streaming and AI-ready data platforms with PySpark, Kafka, Delta Lake, and Databricks.">
+  <meta name="keywords" content="Data Engineer, PySpark, Kafka, Delta Lake, Databricks, Python, Streaming Data, ETL, Data Governance">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Sasidhar Mopuru | Data Engineer">
+  <meta property="og:description" content="Data Engineer & Management and Governance Analyst at Accenture. Building real-time streaming and AI-ready data platforms.">
+  <meta property="og:image" content="https://sasireddy001.github.io/Portfolio/linkedin-banner.png">
+  <meta property="og:url" content="https://sasireddy001.github.io/Portfolio/">
+  <meta property="og:type" content="website">
+  <title>Sasidhar Mopuru | Data Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design System */
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-light: #34d399;
+      --border: #334155;
+      --border-light: #475569;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --container: 1100px;
+      --transition: 0.2s ease;
+    }
+
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      padding: 8px 20px;
+      background: var(--accent);
+      color: white;
+      border-radius: 99px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .nav-cta:hover { background: var(--accent-dark); }
+
+    .menu-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-primary); }
+
+    /* Hero */
+    .hero {
+      padding: 180px 0 120px;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-content .greeting {
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(42px, 6vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content h1 .highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content .subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.7;
+      max-width: 540px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 12px 28px;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-secondary {
+      padding: 12px 28px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-picture {
+      width: 400px;
+      height: 400px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Section */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* About */
+    .about-content {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 800px;
+    }
+
+    .about-content p { margin-bottom: 20px; }
+
+    /* Experience */
+    .experience-item {
+      background: var(--bg-secondary);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .experience-item h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .experience-item .meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .experience-item ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .experience-item li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .experience-item li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-card .meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .project-card .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .project-card .tech span {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: var(--bg-tertiary);
+      border-radius: 99px;
+      color: var(--text-secondary);
+    }
+
+    .project-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Open Source */
+    .oss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .oss-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .oss-item h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .oss-item .status {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .oss-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .oss-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Certifications */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .cert-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .cert-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cert-card .issuer {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .cert-card .date {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .cert-card.expired {
+      border-left: 3px solid #f59e0b;
+    }
+
+    .cert-card.expired .status {
+      color: #f59e0b;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-category h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .skill-category .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-category .skills span {
+      font-size: 13px;
+      padding: 6px 12px;
+      background: var(--bg-tertiary);
+      border-radius: 6px;
+      color: var(--text-secondary);
+    }
+
+    /* Resumes */
+    .resumes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .resume-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .resume-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .resume-card h4 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .resume-card .meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .resume-card a {
+      display: inline-block;
+      padding: 10px 28px;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .resume-card a:hover { background: var(--accent-dark); }
+
+    /* Contact */
+    .contact-section {
+      background: var(--bg-secondary);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      padding: 12px 24px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .contact-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Mobile */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-image {
+        order: -1;
+        margin-bottom: 40px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-content h1 {
+        font-size: 32px;
+      }
+
+      .hero-content .subtitle {
+        font-size: 16px;
+      }
+
+      .profile-picture {
+        width: 300px;
+        height: 300px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .section-header h2 {
+        font-size: 24px;
+      }
+
+      .section-header p {
+        font-size: 16px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Sasi<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#open-source">Open Source</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resumes">Resumes</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Contact</a>
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="greeting">Hi, I'm Sasidhar</div>
+          <h1>I help teams trust their <span class="highlight">data</span>.</h1>
+          <p class="subtitle">Data Engineer & Management and Governance Analyst at Accenture. I build real-time streaming data platforms and lakehouse architectures that transform high-velocity event streams into AI-ready enterprise datasets using PySpark, Apache Kafka, and Delta Lake.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#resumes" class="btn-secondary">View Resumes</a>
+            <a href="#contact" class="btn-secondary">Contact Me</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="assets/profile-picture.jpg" alt="Sasidhar Mopuru" class="profile-picture">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>About</h2>
+        <p>Data Engineer building reliable data platforms with PySpark, Kafka, and Delta Lake.</p>
+      </div>
+      <div class="about-content">
+        <p>I'm a Data Engineer & Management and Governance Analyst at Accenture with 2+ years of experience building production-grade streaming data platforms. I specialize in PySpark, Apache Kafka, Delta Lake, and Databricks, turning high-velocity event streams into trusted, AI-ready datasets.</p>
+        <p>My engineering focus is on streaming & batch ingestion, lakehouse architecture with medallion patterns, and comprehensive data quality with 95%+ test coverage. I believe in configuration-driven pipelines, exactly-once semantics, and fault-tolerant systems.</p>
+        <p>I care deeply about data quality and governance. When pipelines fail, I investigate root causes thoroughly—checking logs, querying data, tracing execution paths—to build systems teams can rely on.</p>
+        <p>Currently exploring RAG architectures and LLM integration for AI-ready data platforms. I also contribute to open-source projects—3 merged PRs to fastify, axios, and skillfrisk, with 3 more under review.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <h2>Experience</h2>
+        <p>Professional journey building data platforms at scale.</p>
+      </div>
+      <div class="experience-item">
+        <h3>Data Engineer, Management & Governance Analyst</h3>
+        <div class="meta">Accenture · Bengaluru, India · Mar 2026 – Present · Promotion</div>
+        <ul>
+          <li>Leading data engineering initiatives with enhanced responsibilities in management and governance</li>
+          <li>Overseeing data product lifecycle, governance frameworks, and team coordination</li>
+          <li>Built 90+ production PySpark ETL jobs across multiple data domains, delivering 50+ data products</li>
+          <li>Developed configuration-driven pipeline definitions and reusable Python utilities, reducing deployment time by 40%</li>
+          <li>Maintained 95%+ test coverage across pytest suites with mocked components and integration patterns</li>
+          <li>Implemented real-time data ingestion using Kafka and exactly-once semantics with Delta Lake checkpointing</li>
+          <li>Achieved 99.5%+ platform reliability through fault-tolerant PySpark Structured Streaming jobs with automated schema enforcement</li>
+        </ul>
+      </div>
+      <div class="experience-item">
+        <h3>Data Engineer, Management & Governance Associate</h3>
+        <div class="meta">Accenture · Bengaluru, India · Feb 2024 – Feb 2026 · 2 yrs 1 month</div>
+        <ul>
+          <li>Developed and maintained production ETL jobs across multiple business domains through Python, JSON configuration, and DDL development</li>
+          <li>Led change requests across data products and completed validations by comparing design documents, source messages, and data across multiple environments</li>
+          <li>Worked in cross-functional data engineering teams covering multiple business domains; owned data pipeline domains while supporting live monitoring</li>
+          <li>Developed configuration-driven pipeline definitions and reusable Python utilities, improving deployment efficiency</li>
+          <li>Maintained high pipeline availability through modular PySpark pipelines with error handling, retry logic, schema validation, and data quality checks</li>
+          <li>Achieved comprehensive test coverage across pytest suites with mocked components and integration patterns</li>
+          <li>Optimized data processing performance via partitioning, caching, and query tuning</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <p>Products I've shipped and open-source contributions.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Kafka → PySpark → Delta Pipeline</h3>
+          <div class="meta">Apache Kafka · PySpark · Delta Lake</div>
+          <p>Production-grade streaming pipeline with JSON schema enforcement, bounded watermark deduplication, and idempotent Delta Lake writes. Achieves 31k–45k rows/sec on a 4-core laptop with 95%+ pytest coverage.</p>
+          <div class="tech">
+            <span>PySpark</span><span>Kafka</span><span>Delta Lake</span><span>pytest</span>
+          </div>
+          <a href="https://github.com/Sasireddy001/Kafka-pyspark-delta-pipeline" target="_blank">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <h3>Cloud Data Platform</h3>
+          <div class="meta">Azure · Terraform · Databricks</div>
+          <p>Terraform-managed streaming data platform that ingests events from Azure Event Hubs, processes them with PySpark Structured Streaming, and writes to Delta Lake with exactly-once semantics and multi-environment CI/CD.</p>
+          <div class="tech">
+            <span>Azure</span><span>Terraform</span><span>Databricks</span><span>Event Hubs</span>
+          </div>
+          <a href="https://github.com/Sasireddy001/Cloud-data-platform" target="_blank">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <h3>RAG Document QA Chatbot</h3>
+          <div class="meta">FastAPI · ChromaDB · OpenAI</div>
+          <p>Retrieval-augmented generation application for PDF, DOCX, and TXT documents with dense vector retrieval, reranking, and LLM answer generation. Features response caching and modular LLM backends.</p>
+          <div class="tech">
+            <span>FastAPI</span><span>ChromaDB</span><span>OpenAI</span><span>RAG</span>
+          </div>
+          <a href="https://github.com/Sasireddy001/rag-document-qa" target="_blank">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <h3>SasiHub</h3>
+          <div class="meta">Next.js · TMDB API · TypeScript</div>
+          <p>Personal entertainment archive with movies, anime, series, games, music, and collections. Features search, favorites, and admin panel. Built with Next.js and TMDB API.</p>
+          <div class="tech">
+            <span>Next.js</span><span>TypeScript</span><span>TMDB</span>
+          </div>
+          <a href="https://bingewatch-seven.vercel.app/" target="_blank">View Live →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="open-source">
+    <div class="container">
+      <div class="section-header">
+        <h2>Open Source Contributions</h2>
+        <p>Verified contributions to public projects. Last updated: Aug 2026</p>
+      </div>
+      <div class="oss-grid">
+        <div class="oss-item">
+          <h4>fastify/fastify#6880</h4>
+          <div class="status">Merged · Jul 2026</div>
+          <p>docs: update TypeScript docs to reference Fastify 5.x</p>
+          <a href="https://github.com/fastify/fastify/pull/6880" target="_blank">View PR →</a>
+        </div>
+        <div class="oss-item">
+          <h4>axios/axios#11113</h4>
+          <div class="status">Merged · Jul 2026</div>
+          <p>docs: add missing fs import to README stream example</p>
+          <a href="https://github.com/axios/axios/pull/11113" target="_blank">View PR →</a>
+        </div>
+        <div class="oss-item">
+          <h4>Topicspot/skillfrisk#9</h4>
+          <div class="status">Merged · Jul 2026</div>
+          <p>Add --min-severity flag to control findings</p>
+          <a href="https://github.com/Topicspot/skillfrisk/pull/9" target="_blank">View PR →</a>
+        </div>
+        <div class="oss-item">
+          <h4>trpc/trpc#7452</h4>
+          <div class="status">Active</div>
+          <p>docs: add secure error reporting section</p>
+          <a href="https://github.com/trpc/trpc/pull/7452" target="_blank">View PR →</a>
+        </div>
+        <div class="oss-item">
+          <h4>jsdoc/jsdoc#2176</h4>
+          <div class="status">Active</div>
+          <p>docs: align README Node.js requirement with package.json</p>
+          <a href="https://github.com/jsdoc/jsdoc/pull/2176" target="_blank">View PR →</a>
+        </div>
+        <div class="oss-item">
+          <h4>kickama-prize-lab#33</h4>
+          <div class="status">Active</div>
+          <p>[$35 BOUNTY] Coordinate auth token refresh across tabs</p>
+          <a href="https://github.com/xxnjms1-code/kickama-prize-lab/pull/33" target="_blank">View PR →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <h2>Skills</h2>
+        <p>Technologies and tools I work with regularly.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Data Engineering</h4>
+          <div class="skills">
+            <span>Python</span><span>PySpark</span><span>Spark</span><span>Delta Lake</span><span>ETL</span><span>SQL</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Streaming & Messaging</h4>
+          <div class="skills">
+            <span>Apache Kafka</span><span>Azure Event Hubs</span><span>Structured Streaming</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Cloud & Lakehouse</h4>
+          <div class="skills">
+            <span>Databricks</span><span>Microsoft Fabric</span><span>Azure ADLS</span><span>Delta Lake</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>AI / LLM</h4>
+          <div class="skills">
+            <span>RAG</span><span>ChromaDB</span><span>OpenAI</span><span>FastAPI</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>DevOps & CI/CD</h4>
+          <div class="skills">
+            <span>Docker</span><span>Terraform</span><span>GitLab CI/CD</span><span>GitHub Actions</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Testing & Quality</h4>
+          <div class="skills">
+            <span>pytest</span><span>Unit Testing</span><span>Integration Testing</span><span>95%+ Coverage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="container">
+      <div class="section-header">
+        <h2>Certifications</h2>
+        <p>Industry-recognized credentials backing my skills.</p>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <h4>Claude Certified Developer - Professional</h4>
+          <div class="issuer">Anthropic</div>
+          <div class="date">Dec 2026 – Expires Dec 2027</div>
+        </div>
+        <div class="cert-card expired">
+          <h4>Microsoft Certified: Fabric Data Engineer Associate (DP-700)</h4>
+          <div class="issuer">Microsoft</div>
+          <div class="date">Dec 2025</div>
+          <div class="status">Expired Nov 2026</div>
+        </div>
+        <div class="cert-card expired">
+          <h4>Databricks Certified Data Engineer Associate</h4>
+          <div class="issuer">Databricks</div>
+          <div class="date">Dec 2024</div>
+          <div class="status">Expired Dec 2026</div>
+        </div>
+        <div class="cert-card">
+          <h4>Databricks PySpark Stream training</h4>
+          <div class="issuer">Accenture</div>
+          <div class="date">Dec 2023 – Feb 2024</div>
+        </div>
+        <div class="cert-card">
+          <h4>Google Data Analytics Professional Certificate</h4>
+          <div class="issuer">Coursera</div>
+          <div class="date">Mar 2023</div>
+        </div>
+        <div class="cert-card">
+          <h4>NPTEL Management Information System (MIS)</h4>
+          <div class="issuer">IIT Kharagpur</div>
+          <div class="date">Oct 2023</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resumes">
+    <div class="container">
+      <div class="section-header">
+        <h2>Resumes</h2>
+        <p>Pick the resume that fits the role. Each is one page and ATS-friendly.</p>
+      </div>
+      <div class="resumes-grid">
+        <div class="resume-card">
+          <h4>Data Engineer</h4>
+          <div class="meta">Pipelines, ETL, PySpark, Kafka focus</div>
+          <a href="SASIDHAR_RESUME_DATA_ENGINEER.html" target="_blank">View →</a>
+        </div>
+        <div class="resume-card">
+          <h4>AI Platform Engineer</h4>
+          <div class="meta">RAG, LLMs, Vector DBs, AI pipelines</div>
+          <a href="SASIDHAR_RESUME_AI_PLATFORM_ENGINEER.html" target="_blank">View →</a>
+        </div>
+        <div class="resume-card">
+          <h4>Data Platform Engineer</h4>
+          <div class="meta">Infrastructure, Lakehouse, Streaming</div>
+          <a href="SASIDHAR_RESUME_DATA_PLATFORM_ENGINEER.html" target="_blank">View →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2>Let's Connect</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 32px;">Open to data engineering and AI platform roles.</p>
+      <div class="contact-links">
+        <a href="mailto:sasidharmopuru@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/sasidhar-mopuru" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Sasireddy001" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Sasidhar Mopuru. All rights reserved. · Bengaluru, India</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
