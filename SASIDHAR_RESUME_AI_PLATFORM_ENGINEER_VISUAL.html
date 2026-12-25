@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sasidhar Mopuru — AI Platform Engineer Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { 
+      font-family: 'Inter', Arial, sans-serif; 
+      background: #fff; 
+      color: #111827; 
+      line-height: 1.3;
+    }
+    body {
+      font-size: 10pt;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      margin: 0 auto;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 85mm;
+      background: #0f172a;
+      color: #fff;
+      padding: 20mm 12mm 15mm;
+      flex-shrink: 0;
+    }
+    
+    .profile-section {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      border: 3px solid #10b981;
+    }
+    
+    .sidebar-name {
+      font-size: 16pt;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 4px 0;
+    }
+    
+    .sidebar-title {
+      font-size: 10pt;
+      font-weight: 500;
+      color: #10b981;
+      margin: 0 0 15px 0;
+    }
+    
+    .contact-info {
+      font-size: 8.5pt;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .contact-info a {
+      color: #10b981;
+      text-decoration: none;
+    }
+    
+    .sidebar-section {
+      margin-bottom: 18px;
+    }
+    
+    .sidebar-section-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #10b981;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0 0 10px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #334155;
+    }
+    
+    .sidebar-skills {
+      font-size: 8.5pt;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    
+    .sidebar-skills strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 2px;
+    }
+    
+    .sidebar-cert {
+      font-size: 8pt;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    
+    .sidebar-cert strong {
+      color: #fff;
+    }
+    
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 15mm 14mm 12mm;
+      background: #fff;
+    }
+    
+    .main-section {
+      margin-bottom: 14px;
+    }
+    
+    .main-section-title {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0 0 10px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #10b981;
+    }
+    
+    .summary {
+      font-size: 9.5pt;
+      color: #374151;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    
+    .job {
+      margin-bottom: 10px;
+    }
+    
+    .job-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 2px 0;
+    }
+    
+    .job-company {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #10b981;
+      margin: 0 0 2px 0;
+    }
+    
+    .job-date {
+      font-size: 9pt;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+    
+    .job-bullets {
+      margin: 0;
+      padding-left: 16px;
+    }
+    
+    .job-bullets li {
+      margin-bottom: 2px;
+      font-size: 9pt;
+      color: #374151;
+      line-height: 1.3;
+    }
+    
+    .project {
+      margin-bottom: 8px;
+    }
+    
+    .project-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 2px 0;
+    }
+    
+    .project-tech {
+      font-size: 9pt;
+      font-weight: 600;
+      color: #10b981;
+      margin-bottom: 3px;
+    }
+    
+    .project-bullets {
+      margin: 0;
+      padding-left: 16px;
+    }
+    
+    .project-bullets li {
+      margin-bottom: 2px;
+      font-size: 9pt;
+      color: #374151;
+      line-height: 1.3;
+    }
+    
+    .achievements-list {
+      margin: 0;
+      padding-left: 16px;
+    }
+    
+    .achievements-list li {
+      font-size: 9pt;
+      color: #374151;
+      margin-bottom: 3px;
+    }
+    
+    .education {
+      font-size: 9pt;
+      color: #374151;
+      line-height: 1.4;
+    }
+    
+    .education strong {
+      color: #0f172a;
+    }
+    
+    /* Print Button */
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 11pt;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      z-index: 1000;
+    }
+    
+    .print-btn:hover {
+      background: #059669;
+    }
+    
+    @media print {
+      body { background: #fff; }
+      .page { 
+        width: 100%; 
+        box-shadow: none; 
+        margin: 0; 
+        overflow: visible;
+      }
+      .print-btn { display: none; }
+      a { text-decoration: none; color: #10b981; }
+      .main-section-title { page-break-after: avoid; }
+      .job { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Download PDF</button>
+  <div class="page">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="profile-section">
+        <img src="assets/profile-picture.jpg" alt="Sasidhar Mopuru" class="profile-image">
+        <h1 class="sidebar-name">Sasidhar Mopuru</h1>
+        <p class="sidebar-title">AI Platform Engineer</p>
+      </div>
+      
+      <div class="contact-info">
+        <div style="margin-bottom: 6px;">📍 Bengaluru, India</div>
+        <div style="margin-bottom: 6px;">📞 +91 63029 60712</div>
+        <div style="margin-bottom: 6px;">✉️ <a href="mailto:sasidharmopuru@gmail.com">sasidharmopuru@gmail.com</a></div>
+        <div style="margin-bottom: 6px;">🔗 <a href="https://www.linkedin.com/in/sasidhar-mopuru" target="_blank">linkedin.com/in/sasidhar-mopuru</a></div>
+        <div>🐙 <a href="https://github.com/Sasireddy001" target="_blank">github.com/Sasireddy001</a></div>
+      </div>
+      
+      <div class="sidebar-section">
+        <h2 class="sidebar-section-title">Core Skills</h2>
+        <div class="sidebar-skills">
+          <strong>RAG & Vector Databases</strong>
+          ChromaDB, Pinecone, FAISS, Vector Search
+          
+          <strong>LLM & Prompt Engineering</strong>
+          OpenAI, Claude API, Prompt Engineering
+          
+          <strong>ML Frameworks</strong>
+          TensorFlow, PyTorch, Scikit-learn
+          
+          <strong>Data Engineering for AI</strong>
+          PySpark, Delta Lake, Feature Stores
+          
+          <strong>API Development</strong>
+          FastAPI, Flask, REST APIs
+          
+          <strong>AI Infrastructure</strong>
+          Docker, GPU orchestration, Model serving
+        </div>
+      </div>
+      
+      <div class="sidebar-section">
+        <h2 class="sidebar-section-title">Certifications</h2>
+        <div class="sidebar-cert"><strong>Claude Certified Developer - Professional</strong><br>Dec 2026 – Dec 2027</div>
+        <div class="sidebar-cert"><strong>Microsoft Certified: Fabric Data Engineer (DP-700)</strong><br>Dec 2025 – Expired Nov 2026</div>
+        <div class="sidebar-cert"><strong>Databricks Certified Data Engineer</strong><br>Dec 2024 – Expired Dec 2026</div>
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      <section class="main-section">
+        <h2 class="main-section-title">Professional Summary</h2>
+        <p class="summary">AI Platform Engineer specializing in building AI-ready data platforms, RAG architectures, and LLM-powered applications. Expert in vector databases, prompt engineering, and production AI pipelines. Claude Certified Developer with hands-on experience building retrieval-augmented generation systems, document intelligence workflows, and AI-assisted development tools. Core stack: Python, FastAPI, ChromaDB, OpenAI, PySpark, Delta Lake.</p>
+      </section>
+      
+      <section class="main-section">
+        <h2 class="main-section-title">Professional Experience</h2>
+        
+        <div class="job">
+          <h3 class="job-title">Data Engineer & Management and Governance Analyst</h3>
+          <div class="job-company">Accenture · Bengaluru, India</div>
+          <div class="job-date">Mar 2026 – Present</div>
+          <ul class="job-bullets">
+            <li>Promoted to Analyst role with enhanced responsibilities in management and governance of AI-ready data platforms</li>
+            <li>Built 90+ production PySpark ETL jobs creating AI-ready datasets for machine learning and analytics use cases</li>
+            <li>Designed lakehouse architecture with medallion patterns (Bronze/Silver/Gold) enabling seamless ML model training and inference</li>
+            <li>Implemented data quality validation frameworks ensuring high-quality data for AI/ML pipelines with 95%+ test coverage</li>
+            <li>Developed configuration-driven Python utilities significantly reducing deployment time for AI data pipelines</li>
+            <li>Led data quality validation for AI model training datasets, ensuring schema consistency and data integrity</li>
+            <li>Contributed to open-source projects with 3 merged PRs and 3 active PRs to fastify, axios, skillfrisk, tRPC, jsdoc, and kickama-prize-lab</li>
+          </ul>
+        </div>
+        
+        <div class="job">
+          <h3 class="job-title">Data Engineer & Management and Governance Associate</h3>
+          <div class="job-company">Accenture · Bengaluru, India</div>
+          <div class="job-date">Feb 2024 – Feb 2026</div>
+          <ul class="job-bullets">
+            <li>Built production PySpark ETL jobs creating AI-ready datasets for machine learning and analytics use cases</li>
+            <li>Designed lakehouse architecture with medallion patterns enabling seamless ML model training and inference</li>
+            <li>Implemented data quality validation frameworks ensuring high-quality data for AI/ML pipelines</li>
+            <li>Developed configuration-driven Python utilities significantly reducing deployment time for AI data pipelines</li>
+            <li>Led data quality validation for AI model training datasets, ensuring schema consistency and data integrity</li>
+            <li>Contributed to open-source projects with 3 merged PRs and 3 active PRs to fastify, axios, skillfrisk, tRPC, jsdoc, and kickama-prize-lab</li>
+          </ul>
+        </div>
+      </section>
+      
+      <section class="main-section">
+        <h2 class="main-section-title">AI/ML Projects</h2>
+        
+        <div class="project">
+          <h3 class="project-title">RAG Document QA Chatbot</h3>
+          <div class="project-tech">FastAPI · ChromaDB · OpenAI · Vector DBs</div>
+          <ul class="project-bullets">
+            <li>Built retrieval-augmented generation chatbot with dense vector retrieval, reranking, and LLM answer generation</li>
+            <li>Implemented response caching to reduce redundant LLM API calls by 60%</li>
+            <li>Designed modular LLM backends supporting OpenAI and local models with hot-swappable vector stores</li>
+            <li>FastAPI backend with Streamlit front end, pytest tests, and CI/CD integration</li>
+          </ul>
+        </div>
+        
+        <div class="project">
+          <h3 class="project-title">Kafka → PySpark → Delta Streaming Pipeline</h3>
+          <div class="project-tech">Real-time · 31k-45k rows/sec</div>
+          <ul class="project-bullets">
+            <li>Built streaming pipeline with exactly-once delivery for real-time AI model inference and feature engineering</li>
+            <li>Implemented schema validation and data quality checks for AI-ready streaming data</li>
+            <li>Achieved 95%+ pytest coverage with in-memory Spark fixture for testing streaming logic</li>
+          </ul>
+        </div>
+      </section>
+      
+      <section class="main-section">
+        <h2 class="main-section-title">Key Achievements</h2>
+        <ul class="achievements-list">
+          <li>Claude Certified Developer - Professional</li>
+          <li>3 merged PRs, 3 active PRs to AI/ML projects</li>
+          <li>90+ production data pipelines for AI/ML</li>
+          <li>60% reduction in LLM API costs via caching</li>
+          <li>95%+ test coverage on all AI projects</li>
+        </ul>
+      </section>
+      
+      <section class="main-section">
+        <h2 class="main-section-title">Education</h2>
+        <p class="education"><strong>B.Tech in Computer Science and Technology</strong><br>Madanapalle Institute of Technology & Science (2019–2023)<br>CGPA 7.97/10 · First Class Distinction</p>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
