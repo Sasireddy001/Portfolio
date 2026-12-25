@@ -499,11 +499,15 @@
       line-height: 1.6;
     }
 
-    .resume-card a {
-      display: inline-block;
-      padding: 10px 28px;
-      background: var(--accent);
-      color: white;
+    .resume-card .resume-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .resume-card .resume-actions a {
+      padding: 10px 20px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
@@ -511,7 +515,25 @@
       transition: var(--transition);
     }
 
-    .resume-card a:hover { background: var(--accent-dark); }
+    .resume-card .resume-actions .btn-view {
+      background: var(--accent);
+      color: white;
+    }
+
+    .resume-card .resume-actions .btn-view:hover {
+      background: var(--accent-dark);
+    }
+
+    .resume-card .resume-actions .btn-download {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .resume-card .resume-actions .btn-download:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     /* Contact */
     .contact-section {
@@ -917,17 +939,26 @@
         <div class="resume-card">
           <h4>Data Engineer</h4>
           <div class="meta">Pipelines, ETL, PySpark, Kafka focus</div>
-          <a href="SASIDHAR_RESUME_DATA_ENGINEER.html" target="_blank">View →</a>
+          <div class="resume-actions">
+            <a href="SASIDHAR_RESUME_DATA_ENGINEER.html" target="_blank" class="btn-view">View</a>
+            <a href="SASIDHAR_RESUME_DATA_ENGINEER.html" target="_blank" class="btn-download" onclick="window.print(); return false;">Download PDF</a>
+          </div>
         </div>
         <div class="resume-card">
           <h4>AI Platform Engineer</h4>
           <div class="meta">RAG, LLMs, Vector DBs, AI pipelines</div>
-          <a href="SASIDHAR_RESUME_AI_PLATFORM_ENGINEER.html" target="_blank">View →</a>
+          <div class="resume-actions">
+            <a href="SASIDHAR_RESUME_AI_PLATFORM_ENGINEER.html" target="_blank" class="btn-view">View</a>
+            <a href="SASIDHAR_RESUME_AI_PLATFORM_ENGINEER.html" target="_blank" class="btn-download" onclick="window.print(); return false;">Download PDF</a>
+          </div>
         </div>
         <div class="resume-card">
           <h4>Data Platform Engineer</h4>
           <div class="meta">Infrastructure, Lakehouse, Streaming</div>
-          <a href="SASIDHAR_RESUME_DATA_PLATFORM_ENGINEER.html" target="_blank">View →</a>
+          <div class="resume-actions">
+            <a href="SASIDHAR_RESUME_DATA_PLATFORM_ENGINEER.html" target="_blank" class="btn-view">View</a>
+            <a href="SASIDHAR_RESUME_DATA_PLATFORM_ENGINEER.html" target="_blank" class="btn-download" onclick="window.print(); return false;">Download PDF</a>
+          </div>
         </div>
       </div>
     </div>
