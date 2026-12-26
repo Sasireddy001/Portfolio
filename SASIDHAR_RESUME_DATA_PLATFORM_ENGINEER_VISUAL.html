@@ -22,10 +22,8 @@
     .page {
       width: 210mm;
       min-height: 297mm;
-      max-height: 297mm;
       margin: 0 auto;
       background: #fff;
-      overflow: hidden;
       display: flex;
     }
     
@@ -34,7 +32,7 @@
       width: 85mm;
       background: #0f172a;
       color: #fff;
-      padding: 20mm 12mm 15mm;
+      padding: 15mm 10mm 12mm;
       flex-shrink: 0;
     }
     
@@ -119,12 +117,12 @@
     /* Main Content */
     .main-content {
       flex: 1;
-      padding: 15mm 14mm 12mm;
+      padding: 12mm 12mm 10mm;
       background: #fff;
     }
-    
+
     .main-section {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     
     .main-section-title {
@@ -254,17 +252,21 @@
     }
     
     @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
       body { background: #fff; }
-      .page { 
-        width: 100%; 
-        box-shadow: none; 
-        margin: 0; 
-        overflow: visible;
+      .page {
+        width: 100%;
+        box-shadow: none;
+        margin: 0;
       }
       .print-btn { display: none; }
       a { text-decoration: none; color: #10b981; }
       .main-section-title { page-break-after: avoid; }
       .job { page-break-inside: avoid; }
+      .project { page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -322,7 +324,7 @@
     <div class="main-content">
       <section class="main-section">
         <h2 class="main-section-title">Professional Summary</h2>
-        <p class="summary">Data Platform Engineer specializing in building scalable streaming data platforms, lakehouse architectures, and cloud-native infrastructure. Expert in Apache Kafka, PySpark Structured Streaming, Delta Lake, Azure Databricks, and Terraform. Delivered 90+ production pipelines with high reliability, significantly faster deployments, and improved processing latency. Microsoft Fabric and Databricks certified.</p>
+        <p class="summary">Data Platform Engineer specializing in building scalable streaming data platforms, lakehouse architectures, and cloud-native infrastructure. Expert in Apache Kafka, PySpark Structured Streaming, Delta Lake, Azure Databricks, and Terraform. Delivered production pipelines with high reliability, significantly faster deployments, and improved processing latency. Microsoft Fabric and Databricks certified.</p>
       </section>
       
       <section class="main-section">
@@ -376,24 +378,12 @@
           <div class="project-tech">Production · 31k-45k rows/sec</div>
           <ul class="project-bullets">
             <li>Built production-grade streaming pipeline with JSON schema enforcement, bounded watermark deduplication, and idempotent Delta Lake writes</li>
-            <li>Achieved 31k-45k rows/sec throughput on a 4-core laptop with 95%+ pytest coverage</li>
+            <li>Implemented pytest testing for streaming logic validation</li>
             <li>Terraform-ready cloud deployment with local and Databricks environments</li>
           </ul>
         </div>
       </section>
-      
-      <section class="main-section">
-        <h2 class="main-section-title">Platform Achievements</h2>
-        <ul class="achievements-list">
-          <li>High platform reliability achieved</li>
-          <li>90+ production pipelines delivered</li>
-          <li>Significantly faster deployment times</li>
-          <li>Improved processing latency</li>
-          <li>31k-45k rows/sec streaming throughput</li>
-          <li>Multi-environment Terraform modules</li>
-        </ul>
-      </section>
-      
+
       <section class="main-section">
         <h2 class="main-section-title">Education</h2>
         <p class="education"><strong>B.Tech in Computer Science and Technology</strong><br>Madanapalle Institute of Technology & Science (2019–2023)<br>CGPA 7.97/10 · First Class Distinction</p>

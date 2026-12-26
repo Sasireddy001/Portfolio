@@ -22,10 +22,8 @@
     .page {
       width: 210mm;
       min-height: 297mm;
-      max-height: 297mm;
       margin: 0 auto;
       background: #fff;
-      overflow: hidden;
       display: flex;
     }
     
@@ -34,7 +32,7 @@
       width: 85mm;
       background: #0f172a;
       color: #fff;
-      padding: 20mm 12mm 15mm;
+      padding: 15mm 10mm 12mm;
       flex-shrink: 0;
     }
     
@@ -119,12 +117,12 @@
     /* Main Content */
     .main-content {
       flex: 1;
-      padding: 15mm 14mm 12mm;
+      padding: 12mm 12mm 10mm;
       background: #fff;
     }
-    
+
     .main-section {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     
     .main-section-title {
@@ -254,17 +252,21 @@
     }
     
     @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
       body { background: #fff; }
-      .page { 
-        width: 100%; 
-        box-shadow: none; 
-        margin: 0; 
-        overflow: visible;
+      .page {
+        width: 100%;
+        box-shadow: none;
+        margin: 0;
       }
       .print-btn { display: none; }
       a { text-decoration: none; color: #10b981; }
       .main-section-title { page-break-after: avoid; }
       .job { page-break-inside: avoid; }
+      .project { page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -333,13 +335,12 @@
           <div class="job-company">Accenture · Bengaluru, India</div>
           <div class="job-date">Mar 2026 – Present</div>
           <ul class="job-bullets">
-            <li>Promoted to Analyst role with enhanced responsibilities in management and governance of AI-ready data platforms</li>
-            <li>Built 90+ production PySpark ETL jobs creating AI-ready datasets for machine learning and analytics use cases</li>
-            <li>Designed lakehouse architecture with medallion patterns (Bronze/Silver/Gold) enabling seamless ML model training and inference</li>
-            <li>Implemented data quality validation frameworks ensuring high-quality data for AI/ML pipelines with 95%+ test coverage</li>
-            <li>Developed configuration-driven Python utilities significantly reducing deployment time for AI data pipelines</li>
+            <li>Promoted to Analyst with enhanced AI-ready data platform governance responsibilities</li>
+            <li>Built production PySpark ETL jobs creating AI-ready datasets for machine learning and analytics</li>
+            <li>Designed lakehouse architecture with medallion patterns enabling seamless ML model training and inference</li>
+            <li>Implemented data quality validation frameworks ensuring high-quality data for AI/ML pipelines</li>
+            <li>Developed configuration-driven Python utilities, improving deployment time for AI data pipelines</li>
             <li>Led data quality validation for AI model training datasets, ensuring schema consistency and data integrity</li>
-            <li>Contributed to open-source projects with 3 merged PRs and 3 active PRs to fastify, axios, skillfrisk, tRPC, jsdoc, and kickama-prize-lab</li>
           </ul>
         </div>
         
@@ -348,7 +349,7 @@
           <div class="job-company">Accenture · Bengaluru, India</div>
           <div class="job-date">Feb 2024 – Feb 2026</div>
           <ul class="job-bullets">
-            <li>Built production PySpark ETL jobs creating AI-ready datasets for machine learning and analytics use cases</li>
+            <li>Built production PySpark ETL jobs creating AI-ready datasets for machine learning and analytics</li>
             <li>Designed lakehouse architecture with medallion patterns enabling seamless ML model training and inference</li>
             <li>Implemented data quality validation frameworks ensuring high-quality data for AI/ML pipelines</li>
             <li>Developed configuration-driven Python utilities significantly reducing deployment time for AI data pipelines</li>
@@ -378,22 +379,11 @@
           <ul class="project-bullets">
             <li>Built streaming pipeline with exactly-once delivery for real-time AI model inference and feature engineering</li>
             <li>Implemented schema validation and data quality checks for AI-ready streaming data</li>
-            <li>Achieved 95%+ pytest coverage with in-memory Spark fixture for testing streaming logic</li>
+            <li>pytest testing with in-memory Spark fixture for streaming logic validation</li>
           </ul>
         </div>
       </section>
-      
-      <section class="main-section">
-        <h2 class="main-section-title">Key Achievements</h2>
-        <ul class="achievements-list">
-          <li>Claude Certified Developer - Professional</li>
-          <li>3 merged PRs, 3 active PRs to AI/ML projects</li>
-          <li>90+ production data pipelines for AI/ML</li>
-          <li>60% reduction in LLM API costs via caching</li>
-          <li>95%+ test coverage on all AI projects</li>
-        </ul>
-      </section>
-      
+
       <section class="main-section">
         <h2 class="main-section-title">Education</h2>
         <p class="education"><strong>B.Tech in Computer Science and Technology</strong><br>Madanapalle Institute of Technology & Science (2019–2023)<br>CGPA 7.97/10 · First Class Distinction</p>
