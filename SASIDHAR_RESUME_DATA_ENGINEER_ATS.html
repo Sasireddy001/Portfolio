@@ -19,11 +19,9 @@
     .page {
       width: 210mm;
       min-height: 297mm;
-      max-height: 297mm;
       margin: 0 auto;
       background: #fff;
-      padding: 13mm 14mm 12mm;
-      overflow: hidden;
+      padding: 12mm 14mm 10mm;
     }
     
     /* Header */
@@ -202,12 +200,16 @@
     }
     
     @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
       body { background: #fff; }
-      .page { 
-        width: 100%; 
-        box-shadow: none; 
-        margin: 0; 
-        padding: 10mm 14mm 8mm; 
+      .page {
+        width: 100%;
+        box-shadow: none;
+        margin: 0;
+        padding: 10mm 14mm 8mm;
       }
       .print-btn { display: none; }
       a { text-decoration: none; color: #059669; }
@@ -231,7 +233,7 @@
     <!-- Professional Summary -->
     <section>
       <h2 class="section-title">Professional Summary</h2>
-      <p class="summary">Data Engineer with 2+ years building production data platforms at Accenture. Delivered 90+ PySpark ETL jobs and 50+ data products with 95%+ test coverage. Expert in configuration-driven pipelines, data quality validation, and reliable production operations. Core stack: PySpark, Delta Lake, Kafka, Python, SQL, Azure Databricks.</p>
+      <p class="summary">Data Engineer with 2+ years building production data platforms at Accenture. Expert in PySpark, Delta Lake, Kafka, and Azure Databricks. Delivered production ETL pipelines with configuration-driven architecture, data quality validation, and reliable operations. Strong foundation in streaming data, lakehouse patterns, and troubleshooting.</p>
     </section>
 
     <!-- Professional Experience -->
@@ -245,14 +247,13 @@
           <div class="job-date">Mar 2026 – Present</div>
         </div>
         <ul class="job-bullets">
-          <li>Promoted to Analyst role with enhanced responsibilities in management and governance of data products</li>
+          <li>Promoted to Analyst with enhanced data product governance responsibilities</li>
           <li>Leading data engineering initiatives and overseeing data product lifecycle across multiple domains</li>
-          <li>Built 90+ production PySpark ETL jobs across multiple data domains, delivering 50+ data products through Python, JSON configuration, and DDL</li>
-          <li>Developed configuration-driven pipeline definitions and reusable Python utilities, significantly reducing deployment time</li>
-          <li>Maintained 95%+ test coverage across pytest suites with mocked components and integration patterns</li>
+          <li>Developed production PySpark ETL jobs through Python, JSON configuration, and DDL development</li>
+          <li>Built configuration-driven pipeline definitions and reusable Python utilities, improving deployment efficiency</li>
           <li>Implemented real-time data ingestion using Kafka and exactly-once semantics with Delta Lake checkpointing</li>
-          <li>Owned data quality validation for sprint releases — checking schemas, record counts, duplicates, and preparing reconciliation evidence</li>
-          <li>Used Control-M for job scheduling, IOMate for orchestration, and Acceldata for monitoring production pipelines across DEV, SIT, and PROD</li>
+          <li>Owned data quality validation for sprint releases, checking schemas, record counts, and preparing reconciliation evidence</li>
+          <li>Used Control-M for job scheduling, IOMate for orchestration, and Acceldata for monitoring across DEV, SIT, and PROD</li>
         </ul>
       </div>
       
@@ -264,14 +265,12 @@
         </div>
         <ul class="job-bullets">
           <li>Developed and maintained production ETL jobs across multiple business domains through Python, JSON configuration, and DDL</li>
-          <li>Led change requests across data products and completed validations by comparing design documents, source messages, and data across multiple environments</li>
-          <li>Worked in cross-functional data engineering teams covering multiple business domains; owned data pipeline domains while supporting live monitoring</li>
+          <li>Led change requests across data products, completing validations by comparing design documents and data across environments</li>
+          <li>Worked in cross-functional data engineering teams; owned data pipeline domains while supporting live monitoring</li>
           <li>Developed configuration-driven pipeline definitions and reusable Python utilities, improving deployment efficiency</li>
-          <li>Maintained high pipeline availability through modular PySpark pipelines with error handling, retry logic, schema validation, and data quality checks</li>
-          <li>Achieved comprehensive test coverage across pytest suites with mocked components and integration patterns</li>
+          <li>Maintained high pipeline availability through modular PySpark pipelines with error handling, retry logic, and data quality checks</li>
           <li>Optimized data processing performance via partitioning, caching, and query tuning</li>
-          <li>Owned end-to-end data quality and platform validation for sprint releases across source-to-target data layers</li>
-          <li>Used Jira dashboards to track sprint tasks, incidents, and maintenance activities for data products</li>
+          <li>Used Jira dashboards to track sprint tasks, incidents, and maintenance activities</li>
         </ul>
       </div>
     </section>
@@ -279,17 +278,16 @@
     <!-- Key Projects -->
     <section>
       <h2 class="section-title">Key Projects</h2>
-      
+
       <div class="project">
         <h3 class="project-header">Kafka → PySpark → Delta Streaming Pipeline</h3>
         <div class="project-tech">Apache Kafka · PySpark · Delta Lake · Open Source</div>
         <ul class="project-bullets">
           <li>Built real-time streaming pipeline with exactly-once delivery using checkpointing and idempotent writes</li>
-          <li>Achieved 31k-45k rows/sec throughput with schema validation and data quality checks</li>
-          <li>Maintained 95%+ pytest coverage with in-memory Spark fixture and CI/CD integration</li>
+          <li>Implemented schema validation, data quality checks, and pytest testing for streaming logic</li>
         </ul>
       </div>
-      
+
       <div class="project">
         <h3 class="project-header">Cloud Data Platform</h3>
         <div class="project-tech">Terraform · Azure · Databricks · Event Hubs</div>
@@ -328,18 +326,6 @@
     <section>
       <h2 class="section-title">Education</h2>
       <p class="education"><strong>B.Tech in Computer Science and Technology</strong> · Madanapalle Institute of Technology & Science (2019–2023) · CGPA 7.97/10 · First Class Distinction</p>
-    </section>
-
-    <!-- Key Achievements -->
-    <section>
-      <h2 class="section-title">Key Achievements</h2>
-      <ul class="cert-list">
-        <li>90+ production ETL jobs delivered</li>
-        <li>50+ data products shipped</li>
-        <li>95%+ test coverage maintained</li>
-        <li>Significantly faster deployment times</li>
-        <li>3 merged PRs, 3 active PRs</li>
-      </ul>
     </section>
   </div>
 </body>

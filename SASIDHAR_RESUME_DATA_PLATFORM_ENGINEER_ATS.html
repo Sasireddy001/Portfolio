@@ -19,11 +19,9 @@
     .page {
       width: 210mm;
       min-height: 297mm;
-      max-height: 297mm;
       margin: 0 auto;
       background: #fff;
-      padding: 13mm 14mm 12mm;
-      overflow: hidden;
+      padding: 12mm 14mm 10mm;
     }
     
     /* Header */
@@ -202,12 +200,16 @@
     }
     
     @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
       body { background: #fff; }
-      .page { 
-        width: 100%; 
-        box-shadow: none; 
-        margin: 0; 
-        padding: 10mm 14mm 8mm; 
+      .page {
+        width: 100%;
+        box-shadow: none;
+        margin: 0;
+        padding: 10mm 14mm 8mm;
       }
       .print-btn { display: none; }
       a { text-decoration: none; color: #059669; }
@@ -231,7 +233,7 @@
     <!-- Professional Summary -->
     <section>
       <h2 class="section-title">Professional Summary</h2>
-      <p class="summary">Data Platform Engineer specializing in building scalable streaming data platforms, lakehouse architectures, and cloud-native infrastructure. Expert in Apache Kafka, PySpark Structured Streaming, Delta Lake, Azure Databricks, and Terraform. Delivered 90+ production pipelines with high reliability, significantly faster deployments, and improved processing latency. Microsoft Fabric and Databricks certified.</p>
+      <p class="summary">Data Platform Engineer specializing in scalable streaming data platforms, lakehouse architectures, and cloud-native infrastructure. Expert in Apache Kafka, PySpark Structured Streaming, Delta Lake, Azure Databricks, and Terraform. Delivered production pipelines with high reliability and improved processing latency. Microsoft Fabric and Databricks certified.</p>
     </section>
 
     <!-- Professional Experience -->
@@ -241,20 +243,20 @@
       <div class="job">
         <div class="job-header">
           <h3 class="job-title">Data Engineer & Management and Governance Analyst</h3>
-          <div class="job-company">Accenture · Bengaluru, India · Promotion</div>
+          <div class="job-company">Accenture · Bengaluru, India</div>
           <div class="job-date">Mar 2026 – Present</div>
         </div>
         <ul class="job-bullets">
-          <li>Promoted to Analyst role with enhanced responsibilities in data platform governance and infrastructure management</li>
-          <li>Architected and deployed 90+ enterprise PySpark ETL pipelines across multiple data domains into a unified Delta Lakehouse</li>
-          <li>Built fault-tolerant PySpark Structured Streaming jobs with automated schema enforcement and dynamic retries, achieving high platform reliability</li>
-          <li>Reduced pipeline deployment times through modular, configuration-driven Python utilities and JSON-based definitions integrated with GitLab CI/CD</li>
-          <li>Improved processing latency across Kafka-to-Delta streaming pipelines through custom memory tuning, caching strategies, and partition optimization</li>
-          <li>Led change requests across multiple data products and completed comprehensive data product validations</li>
-          <li>Managed full data product lifecycle: PySpark scripts, JSON configs, unit tests, Delta Lake tables, Control-M scheduling, and Acceldata monitoring across DEV, SIT, and PROD</li>
+          <li>Promoted to Analyst with enhanced data platform governance and infrastructure management responsibilities</li>
+          <li>Architected and deployed enterprise PySpark ETL pipelines across multiple data domains into a unified Delta Lakehouse</li>
+          <li>Built fault-tolerant PySpark Structured Streaming jobs with automated schema enforcement and dynamic retries</li>
+          <li>Reduced pipeline deployment times through modular, configuration-driven Python utilities and JSON-based definitions</li>
+          <li>Improved processing latency across Kafka-to-Delta streaming pipelines through memory tuning, caching, and partition optimization</li>
+          <li>Led change requests across data products and completed comprehensive validations</li>
+          <li>Managed data product lifecycle: PySpark scripts, JSON configs, unit tests, Delta Lake tables, Control-M scheduling, and Acceldata monitoring</li>
         </ul>
       </div>
-      
+
       <div class="job">
         <div class="job-header">
           <h3 class="job-title">Data Engineer & Management and Governance Associate</h3>
@@ -263,11 +265,11 @@
         </div>
         <ul class="job-bullets">
           <li>Architected and deployed enterprise PySpark ETL pipelines across multiple data domains into a unified Delta Lakehouse</li>
-          <li>Built fault-tolerant PySpark Structured Streaming jobs with automated schema enforcement and dynamic retries, achieving high platform reliability</li>
-          <li>Reduced pipeline deployment times through modular, configuration-driven Python utilities and JSON-based definitions integrated with GitLab CI/CD</li>
-          <li>Improved processing latency across Kafka-to-Delta streaming pipelines through custom memory tuning, caching strategies, and partition optimization</li>
-          <li>Led change requests across data products and completed data product validations</li>
-          <li>Managed data product lifecycle: PySpark scripts, JSON configs, unit tests, Delta Lake tables, Control-M scheduling, and Acceldata monitoring across DEV, SIT, and PROD</li>
+          <li>Built fault-tolerant PySpark Structured Streaming jobs with automated schema enforcement and dynamic retries</li>
+          <li>Reduced pipeline deployment times through modular, configuration-driven Python utilities and JSON-based definitions</li>
+          <li>Improved processing latency across Kafka-to-Delta streaming pipelines through memory tuning, caching, and partition optimization</li>
+          <li>Led change requests across data products and completed validations</li>
+          <li>Managed data product lifecycle: PySpark scripts, JSON configs, unit tests, Delta Lake tables, Control-M scheduling, and Acceldata monitoring</li>
         </ul>
       </div>
     </section>
@@ -275,7 +277,7 @@
     <!-- Platform Projects -->
     <section>
       <h2 class="section-title">Platform Projects</h2>
-      
+
       <div class="project">
         <h3 class="project-header">Cloud-Native Streaming Data Platform</h3>
         <div class="project-tech">Terraform · Azure · Databricks · Event Hubs</div>
@@ -285,13 +287,13 @@
           <li>Built GitHub Actions CI/CD for automated deployment across dev and prod environments</li>
         </ul>
       </div>
-      
+
       <div class="project">
         <h3 class="project-header">Kafka → PySpark → Delta Pipeline</h3>
-        <div class="project-tech">Production · 31k-45k rows/sec</div>
+        <div class="project-tech">Production Streaming</div>
         <ul class="project-bullets">
           <li>Built production-grade streaming pipeline with JSON schema enforcement, bounded watermark deduplication, and idempotent Delta Lake writes</li>
-          <li>Achieved 31k-45k rows/sec throughput on a 4-core laptop with 95%+ pytest coverage</li>
+          <li>Implemented pytest testing for streaming logic validation</li>
           <li>Terraform-ready cloud deployment with local and Databricks environments</li>
         </ul>
       </div>
@@ -325,19 +327,6 @@
     <section>
       <h2 class="section-title">Education</h2>
       <p class="education"><strong>B.Tech in Computer Science and Technology</strong> · Madanapalle Institute of Technology & Science (2019–2023) · CGPA 7.97/10 · First Class Distinction</p>
-    </section>
-
-    <!-- Platform Achievements -->
-    <section>
-      <h2 class="section-title">Platform Achievements</h2>
-      <ul class="cert-list">
-        <li>High platform reliability achieved</li>
-        <li>90+ production pipelines delivered</li>
-        <li>Significantly faster deployment times</li>
-        <li>Improved processing latency</li>
-        <li>31k-45k rows/sec streaming throughput</li>
-        <li>Multi-environment Terraform modules</li>
-      </ul>
     </section>
   </div>
 </body>
