@@ -190,13 +190,12 @@ Python Developer · Automation Engineer · Data Engineer · Backend Engineer · 
 
 ## Open Source Contributions
 
-**14+ Public Pull Requests** across major open-source projects including Dagster, urllib3, axios, fastify, strapi, tRPC, vitest, and jsdoc.
+**Public Pull Requests** across major open-source projects including Dagster, urllib3, axios, fastify, strapi, tRPC, vitest, and jsdoc.
 
 ### Merged
 
 | PR | Description | Merged |
 |---|---|---|
-| [dagster/dagster#34143](https://github.com/dagster-io/dagster/pull/34143) | fix: AssetNode parent_keys mutation bug | 2026-08-19 |
 | [fastify/fastify#6880](https://github.com/fastify/fastify/pull/6880) | docs: update TypeScript docs to reference Fastify 5.x | 2026-07-29 |
 | [axios/axios#11113](https://github.com/axios/axios/pull/11113) | docs: add missing `fs` import to README stream example | 2026-07-29 |
 | [Topicspot/skillfrisk#9](https://github.com/Topicspot/skillfrisk/pull/9) | Add `--min-severity` flag to control which findings appear in reports | 2026-07-31 |
@@ -221,9 +220,11 @@ Python Developer · Automation Engineer · Data Engineer · Backend Engineer · 
 
 |---|---|
 
-| [DP-700: Implementing Data Engineering Solutions using Microsoft Fabric](https://learn.microsoft.com/api/credentials/share/en-us/MopuruSasidhar-4473/13AA53E82F21D70C?sharingId=57F4CD5FCA3B941E) | Microsoft |
+| Claude Certified Developer - Professional | Anthropic (Dec 2026 – Dec 2027) |
 
-| [Databricks Certified Data Engineer Associate](https://www.credly.com/users/sasidhar-mopuru) | Databricks |
+| [DP-700: Implementing Data Engineering Solutions using Microsoft Fabric](https://learn.microsoft.com/api/credentials/share/en-us/MopuruSasidhar-4473/13AA53E82F21D70C?sharingId=57F4CD5FCA3B941E) | Microsoft (Expired Nov 2026) |
+
+| [Databricks Certified Data Engineer Associate](https://www.credly.com/users/sasidhar-mopuru) | Databricks (Expired Dec 2026) |
 
 | Databricks PySpark Streaming Training – 8 Weeks | Accenture |
 
@@ -247,7 +248,7 @@ Python Developer · Automation Engineer · Data Engineer · Backend Engineer · 
 
 ## Education & Achievements
 
-- B.Tech in Computer Science and Engineering – CGPA 7.99
+- B.Tech in Computer Science and Technology – CGPA 7.97/10
 - JEE Mains – 94.14 Percentile
 - Enterprise Data Engineer at Accenture
 
